@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>BoonOrg.Horn</id>
+    <version>1.1.0</version>
+    <authors>Roland Boon</authors>
+    <owners>BoonOrg</owners>
+    <requireLicenseAcceptance>true</requireLicenseAcceptance>
+    <license type="expression">MIT</license>
+    <projectUrl>https://github.com/arnoldbono/BoonOrg.Horn.git</projectUrl>
+    <description>BoonOrg.Horn</description>
+    <copyright>Copyright © Roland Boon</copyright>
+    <tags>BoonOrg</tags>
+    <dependencies>
+      <group targetFramework="net8.0">
+        <dependency id="BoonOrg.Core" version="[1.7.0, )" exclude="Build, Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="../Output/BoonOrg.Horn.Addin.dll" target="lib\net8.0\BoonOrg.Horn.Addin.dll" />
+    <file src="../Output/BoonOrg.Horn.Addin.pdb" target="lib\net8.0\BoonOrg.Horn.Addin.pdb" />
+  </files>
+</package>
