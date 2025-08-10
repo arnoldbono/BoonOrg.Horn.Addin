@@ -1,5 +1,7 @@
 ﻿// (c) 2025 Roland Boon
 
+using BoonOrg.Commands;
+using BoonOrg.Functions;
 using BoonOrg.Registrations;
 
 namespace BoonOrg.Horn.Addin
@@ -10,18 +12,25 @@ namespace BoonOrg.Horn.Addin
 
         public string[] ModuleDependencies =>
             [
-                @"BoonOrg.Core"
+                @"BoonOrg.Core",
+                @"BoonOrg.Bfcs",
             ];
 
         public string Module => Application;
 
         public void Register(ITypeRegistrar registrar)
         {
-            // registrar.RegisterType<TrimeshExporter_glTF, ITrimeshExporter>();
+            registrar.RegisterType<Horn3D, IHorn3D>();
+            registrar.RegisterType<HornToTrimeshConverter, IHornToTrimeshConverter>();
+            registrar.RegisterType<OperationAddHorn>();
+            registrar.RegisterType<OperationHornToTrimesh>();
         }
 
         public void PostRegistration(IResolver resolver)
         {
+            var registrar = resolver.Resolve<IFunctionCallRegistrar>();
+            registrar.Add<OperationAddHorn>(@"AddHorn");
+            registrar.Add<OperationHornToTrimesh>(@"HornToTrimesh");
         }
     }
 }

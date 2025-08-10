@@ -17,5 +17,6 @@
 	</PropertyGroup>
 	<ItemGroup>
 		<PackageReference Include="BoonOrg.Core" />
+		<PackageReference Include="BoonOrg.Bfcs" />
 	</ItemGroup>
 </Project>
