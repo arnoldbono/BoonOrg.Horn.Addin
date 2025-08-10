@@ -26,7 +26,7 @@
       "command": "rm",
       "args": [
         "-f",
-        "${workspaceFolder}/../BoonOrg/LocalPackages/BoonOrg.Horn.1.0.0.nupkg"
+        "${workspaceFolder}/../BoonOrg/LocalPackages/BoonOrg.Horn.1.1S.0.nupkg"
       ],
       "problemMatcher": []
     },
