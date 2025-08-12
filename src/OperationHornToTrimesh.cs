@@ -1,5 +1,6 @@
 ﻿// (c) 2025 Roland Boon
 
+using System.Reflection.Metadata;
 using BoonOrg.Commands;
 using BoonOrg.Functions;
 using BoonOrg.Functions.Domain;
@@ -43,8 +44,9 @@ namespace BoonOrg.Horn.Addin
             {
                 m = 10;
             }
+            Parameters.GetBool(@"reverseNormals", out var reverseNormals);
 
-            var trimesh = m_converter.Convert(horn, name, n, m);
+            var trimesh = m_converter.Convert(horn, name, n, m, reverseNormals);
 
             var geometryContainer = document.Get<IGeometryContainer>();
             geometryContainer.AddOrReplaceGeometry(trimesh);

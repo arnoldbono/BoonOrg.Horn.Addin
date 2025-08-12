@@ -25,6 +25,8 @@ namespace BoonOrg.Horn.Addin
             registrar.RegisterType<OperationAddHorn>();
             registrar.RegisterType<OperationHornToTrimesh>();
             registrar.RegisterType<OperationRotateTrimesh>();
+            registrar.RegisterType<OperationTranslateTrimesh>();
+            registrar.RegisterType<OperationCopyTrimesh>();
         }
 
         public void PostRegistration(IResolver resolver)
@@ -33,6 +35,8 @@ namespace BoonOrg.Horn.Addin
             registrar.Add<OperationAddHorn>(@"AddHorn");
             registrar.Add<OperationHornToTrimesh>(@"HornToTrimesh");
             registrar.Add<OperationRotateTrimesh>(@"RotateTrimesh");
+            registrar.Add<OperationTranslateTrimesh>(@"TranslateTrimesh");
+            registrar.Add<OperationCopyTrimesh>(@"CopyTrimesh");
         }
     }
 }

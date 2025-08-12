@@ -30,7 +30,7 @@ namespace BoonOrg.Horn.Addin
             m_bezierCurveFunc = bezierCurveFunc;
         }
 
-        public ITrimesh Convert(IHorn3D horn, string name, int n, int m)
+        public ITrimesh Convert(IHorn3D horn, string name, int n, int m, bool reverseNormals)
         {
             var origin = horn.Origin;
 
@@ -49,10 +49,10 @@ namespace BoonOrg.Horn.Addin
             bezier.SetControlPoint(1, sp1);
             bezier.SetControlPoint(2, sp2);
             bezier.SetControlPoint(3, exhaust);
-            
+
             var rm = horn.RadiusMouth;
             var re = horn.RadiusExhaust;
-            
+
             var up = m_vectorCreator.Create(0.0, 1.0, 0.0);
 
             var indices = new int[n * m];
@@ -71,11 +71,19 @@ namespace BoonOrg.Horn.Addin
                 {
                     double v = 2.0 * Math.PI * (double)j / (m - 1);
 
+                    // Rotate the point and normal around the z-axis.
                     var vertex = m_pointCreator.Create(point.X * Math.Cos(v),
                             point.X * Math.Sin(v), point.Z);
                     var normalAtVertex = m_vectorCreator.Create(normal.X * Math.Cos(v),
                             normal.X * Math.Sin(v), normal.Z);
+                    if (reverseNormals)
+                    {
+                        normalAtVertex.Scale(-1.0); // Reverse the normal direction
+                    }
 
+                    // Note that 'vertex' may coincide with an existing vertex. In that case,
+                    // AddVertex will return the index of the existing vertex instead of creating a new one.
+                    // Collapsed triangles will be handled later, see AddTriangle.
                     indices[index++] = m_trimeshCreator.AddVertex(vertex, normalAtVertex);
                 }
             }
@@ -84,18 +92,28 @@ namespace BoonOrg.Horn.Addin
             {
                 for (int j = 1; j < m; ++j)
                 {
-                    m_trimeshCreator.AddTriangle(
+                    AddTriangle(
                         indices[(i - 1) * m + (j - 1)],
                         indices[(i - 1) * m + j],
                         indices[i * m + (j - 1)]);
-                    m_trimeshCreator.AddTriangle(
+                    AddTriangle(
                         indices[i * m + (j - 1)],
                         indices[(i - 1) * m + j],
                         indices[i * m + j]);
                 }
             }
-  
+
             return m_trimeshCreator.Create(name);
+        }
+        
+        private void AddTriangle(int i1, int i2, int i3)
+        {
+            if (i1 == i2 || i2 == i3 || i1 == i3)
+            {
+                return; // Avoid degenerate triangles
+            }
+
+            m_trimeshCreator.AddTriangle(i1, i2, i3);
         }
     }
 }
