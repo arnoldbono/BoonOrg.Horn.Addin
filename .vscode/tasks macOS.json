@@ -1,0 +1,60 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build BoonOrg.Horn.Addin",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/src/BoonOrg.Horn.Addin.csproj",
+        "-c",
+        "Debug",
+        "-p:Platform=arm64",
+        "-f:net8.0"
+      ],
+      "problemMatcher": "$msCompile",
+      "dependsOn": [
+      ]
+    },
+    {
+      "label": "delete LocalPackage BoonOrg.Horn",
+      "type": "shell",
+      "command": "rm",
+      "args": [
+        "-f",
+        "${workspaceFolder}/../BoonOrg/LocalPackages/BoonOrg.Horn.1.1.0.nupkg"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "repack BoonOrg.Horn",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "pack",
+        "${workspaceFolder}/pack/BoonOrg.Horn.Pack.csproj",
+        "-c",
+        "Debug",
+        "-p:Platform=arm64",
+        "-o",
+        "${workspaceFolder}/../BoonOrg/LocalPackages"
+      ],
+      "problemMatcher": [],
+      "dependsOn": [
+        "delete LocalPackage BoonOrg.Horn",
+        "build BoonOrg.Horn.Addin"
+      ]
+    },
+    {
+      "label": "build",
+      "dependsOn": [
+        "repack BoonOrg.Horn"
+      ],
+      "problemMatcher": []
+    }
+  ],
+  "options": {
+    "continueOnError": "false"
+  }
+}

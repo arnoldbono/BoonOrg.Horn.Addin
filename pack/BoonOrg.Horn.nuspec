@@ -18,7 +18,7 @@
     </dependencies>
   </metadata>
   <files>
-    <file src="../src/bin/x64/Debug/net8.0/BoonOrg.Horn.Addin.dll" target="lib\net8.0\BoonOrg.Horn.Addin.dll" />
-    <file src="../src/bin/x64/Debug/net8.0/BoonOrg.Horn.Addin.pdb" target="lib\net8.0\BoonOrg.Horn.Addin.pdb" />
+    <file src="../src/bin/arm64/Debug/net8.0/BoonOrg.Horn.Addin.dll" target="lib\net8.0\BoonOrg.Horn.Addin.dll" />
+    <file src="../src/bin/arm64/Debug/net8.0/BoonOrg.Horn.Addin.pdb" target="lib\net8.0\BoonOrg.Horn.Addin.pdb" />
   </files>
 </package>
