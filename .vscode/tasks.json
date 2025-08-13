@@ -10,9 +10,7 @@
         "${workspaceFolder}/src/BoonOrg.Horn.Addin.csproj",
         "-c",
         "Debug",
-        "-p:Platform=arm64",
-        "-o",
-        "${workspaceFolder}/Output",
+        "-p:Platform=x64",
         "-f:net8.0"
       ],
       "problemMatcher": "$msCompile",
@@ -22,11 +20,14 @@
     },
     {
       "label": "delete LocalPackage BoonOrg.Horn",
-      "type": "shell",
-      "command": "rm",
+      "command": "cmd",
+      "type": "process",
       "args": [
-        "-f",
-        "${workspaceFolder}/../BoonOrg/LocalPackages/BoonOrg.Horn.1.1S.0.nupkg"
+        "/c",
+        "${workspaceFolder}/../BoonOrg/DeletePackage.bat",
+        "BoonOrg.Horn",
+        "1.1.0",
+        "${workspaceFolder}/../BoonOrg/LocalPackages"
       ],
       "problemMatcher": []
     },
@@ -39,7 +40,7 @@
         "${workspaceFolder}/pack/BoonOrg.Horn.Pack.csproj",
         "-c",
         "Debug",
-        "-p:Platform=arm64",
+        "-p:Platform=x64",
         "-o",
         "${workspaceFolder}/../BoonOrg/LocalPackages"
       ],
