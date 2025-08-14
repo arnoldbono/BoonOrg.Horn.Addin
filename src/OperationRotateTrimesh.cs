@@ -1,10 +1,12 @@
 ﻿// (c) 2025 Roland Boon
 
 using System;
+using System.Linq;
 using BoonOrg.Commands;
 using BoonOrg.Functions;
 using BoonOrg.Functions.Domain;
 using BoonOrg.Geometry;
+using BoonOrg.Geometry.Services;
 using BoonOrg.Identification;
 using BoonOrg.Storage;
 
@@ -13,13 +15,16 @@ namespace BoonOrg.Horn.Addin
     internal sealed class OperationRotateTrimesh : Operation, IExecuteWithCommandExecuter
     {
         private readonly IRotatorAndTranslator m_rotatorAndTranslator;
+        private readonly ITrimeshPropertyNormalsService m_trimeshPropertyNormalsService;
         private readonly IDocumentServer m_documentServer;
 
         public OperationRotateTrimesh(IParameterCollection parameters,
             IRotatorAndTranslator rotatorAndTranslator,
+            ITrimeshPropertyNormalsService trimeshPropertyNormalsService,
             IDocumentServer documentServer) : base(parameters)
         {
             m_rotatorAndTranslator = rotatorAndTranslator;
+            m_trimeshPropertyNormalsService = trimeshPropertyNormalsService;
             m_documentServer = documentServer;
         }
 
@@ -50,6 +55,10 @@ namespace BoonOrg.Horn.Addin
             angleZ = Math.PI * angleZ / 180.0;
 
             m_rotatorAndTranslator.InverseTranslate(trimesh, center);
+            if (trimesh.Normals is null || !trimesh.Normals.Any())
+            {
+                trimesh.Add(m_trimeshPropertyNormalsService.GetNormals(trimesh));
+            }
             if (angleX != 0.0)
             {
                 m_rotatorAndTranslator.RotateX(trimesh, Math.Cos(angleX), Math.Sin(angleX));

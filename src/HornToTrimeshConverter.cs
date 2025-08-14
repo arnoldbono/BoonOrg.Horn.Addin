@@ -37,12 +37,19 @@ namespace BoonOrg.Horn.Addin
             var angle1 = Math.PI * horn.AngleMouth / 180.0;
             var angle2 = Math.PI * horn.AngleExhaust / 180.0;
 
-            var mouth = m_pointCreator.Create(origin.X + horn.RadiusMouth, origin.Y, origin.Z);
-            var exhaust = m_pointCreator.Create(origin.X + horn.RadiusExhaust, origin.Y, origin.Z + horn.Height);
+            // Create the control points for the Bezier curve.
+            // The first point is at the mouth, the last point is at the exhaust.
+            // The two middle points are calculated based on the angles and the lengths.
+            // The first middle point is offset from the mouth, the second middle point is offset from the exhaust.
+            // The offsets are calculated based on the length of the horn and the angles.
+            // The length is divided by 3 to create a smooth curve.
+            var y = origin.Y;
+            var mouth = m_pointCreator.Create(origin.X + horn.RadiusMouth, y, origin.Z);
+            var exhaust = m_pointCreator.Create(origin.X + horn.RadiusExhaust, y, origin.Z + horn.Height);
             var length = Math.Sqrt(Math.Pow(horn.Height, 2) + Math.Pow(horn.RadiusExhaust - horn.RadiusMouth, 2));
             var mul = length / 3.0;
-            var sp1 = m_pointCreator.Create(mouth.X + mul * Math.Cos(angle1), mouth.Y, mouth.Z + mul * Math.Sin(angle1));
-            var sp2 = m_pointCreator.Create(exhaust.X - mul * Math.Sin(angle2), exhaust.Y, exhaust.Z - mul * Math.Cos(angle2));
+            var sp1 = m_pointCreator.Create(mouth.X + mul * Math.Cos(angle1), y, mouth.Z + mul * Math.Sin(angle1));
+            var sp2 = m_pointCreator.Create(exhaust.X - mul * Math.Sin(angle2), y, exhaust.Z - mul * Math.Cos(angle2));
 
             var bezier = m_bezierCurveFunc();
             bezier.SetControlPoint(0, mouth);
@@ -53,8 +60,6 @@ namespace BoonOrg.Horn.Addin
             var rm = horn.RadiusMouth;
             var re = horn.RadiusExhaust;
 
-            var up = m_vectorCreator.Create(0.0, 1.0, 0.0);
-
             var indices = new int[n * m];
             var index = 0;
 
@@ -64,7 +69,8 @@ namespace BoonOrg.Horn.Addin
 
                 var point = bezier.ComputePoint(t);
                 var tangent = bezier.ComputeDerivative(t);
-                var normal = m_vectorLogic.GetCrossProduct(tangent, up);
+                // The y coordinate of the tangent is zero because the bezier curve is the y = 0 plane.
+                var normal = m_vectorCreator.Create(-tangent.Z, 0.0, tangent.X);
                 normal.Normalize();
 
                 for (int j = 0; j < m; ++j)
@@ -95,25 +101,34 @@ namespace BoonOrg.Horn.Addin
                     AddTriangle(
                         indices[(i - 1) * m + (j - 1)],
                         indices[(i - 1) * m + j],
-                        indices[i * m + (j - 1)]);
-                    AddTriangle(
                         indices[i * m + (j - 1)],
+                        false);
+                    AddTriangle(
                         indices[(i - 1) * m + j],
-                        indices[i * m + j]);
+                        indices[i * m + j],
+                        indices[i * m + (j - 1)],
+                        false);
                 }
             }
 
             return m_trimeshCreator.Create(name);
         }
-        
-        private void AddTriangle(int i1, int i2, int i3)
+
+        private void AddTriangle(int i1, int i2, int i3, bool reverseNormals)
         {
             if (i1 == i2 || i2 == i3 || i1 == i3)
             {
                 return; // Avoid degenerate triangles
             }
 
-            m_trimeshCreator.AddTriangle(i1, i2, i3);
+            if (reverseNormals)
+            {
+                m_trimeshCreator.AddTriangle(i1, i2, i3);
+            } 
+            else
+            {
+                m_trimeshCreator.AddTriangle(i1, i3, i2);
+            }
         }
     }
 }
