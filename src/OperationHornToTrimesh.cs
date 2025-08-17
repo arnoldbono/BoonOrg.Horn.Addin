@@ -1,6 +1,5 @@
 ﻿// (c) 2025 Roland Boon
 
-using System.Reflection.Metadata;
 using BoonOrg.Commands;
 using BoonOrg.Functions;
 using BoonOrg.Functions.Domain;

@@ -1,6 +1,5 @@
 ﻿// (c) 2025 Roland Boon
 
-using BoonOrg.Commands;
 using BoonOrg.Functions;
 using BoonOrg.Registrations;
 
@@ -27,6 +26,7 @@ namespace BoonOrg.Horn.Addin
             registrar.RegisterType<OperationRotateTrimesh>();
             registrar.RegisterType<OperationTranslateTrimesh>();
             registrar.RegisterType<OperationCopyTrimesh>();
+            registrar.RegisterType<OperationSetTrimeshMaterial>();
         }
 
         public void PostRegistration(IResolver resolver)
@@ -37,6 +37,7 @@ namespace BoonOrg.Horn.Addin
             registrar.Add<OperationRotateTrimesh>(@"RotateTrimesh");
             registrar.Add<OperationTranslateTrimesh>(@"TranslateTrimesh");
             registrar.Add<OperationCopyTrimesh>(@"CopyTrimesh");
+            registrar.Add<OperationSetTrimeshMaterial>(@"SetTrimeshMaterial");
         }
     }
 }
