@@ -11,7 +11,7 @@
         "-c",
         "Debug",
         "-p:Platform=arm64",
-        "-f:net8.0"
+        "-f:net11.0"
       ],
       "problemMatcher": "$msCompile",
       "dependsOn": [
@@ -23,7 +23,7 @@
       "command": "rm",
       "args": [
         "-f",
-        "${workspaceFolder}/../BoonOrg/LocalPackages/BoonOrg.Horn.1.1.0.nupkg"
+        "${workspaceFolder}/../BoonOrg/LocalPackages/BoonOrg.Horn.1.2.0.nupkg"
       ],
       "problemMatcher": []
     },

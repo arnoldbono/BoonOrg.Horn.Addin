@@ -11,7 +11,7 @@
         "-c",
         "Debug",
         "-p:Platform=x64",
-        "-f:net8.0"
+        "-f:net11.0"
       ],
       "problemMatcher": "$msCompile",
       "dependsOn": [
@@ -25,7 +25,7 @@
         "/c",
         "${workspaceFolder}/../BoonOrg/DeletePackage.bat",
         "BoonOrg.Horn",
-        "1.1.0",
+        "1.2.0",
         "${workspaceFolder}/../BoonOrg/LocalPackages"
       ],
       "problemMatcher": []

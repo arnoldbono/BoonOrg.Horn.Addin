@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
   <metadata>
     <id>BoonOrg.Horn</id>
-    <version>1.1.0</version>
+    <version>$version$</version>
     <authors>Roland Boon</authors>
     <owners>BoonOrg</owners>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
@@ -12,13 +12,13 @@
     <copyright>Copyright © Roland Boon</copyright>
     <tags>BoonOrg</tags>
     <dependencies>
-      <group targetFramework="net8.0">
+      <group targetFramework="net11.0">
         <dependency id="BoonOrg.Core" version="[1.7.0, )" exclude="Build, Analyzers" />
       </group>
     </dependencies>
   </metadata>
   <files>
-    <file src="../src/bin/arm64/Debug/net8.0/BoonOrg.Horn.Addin.dll" target="lib\net8.0\BoonOrg.Horn.Addin.dll" />
-    <file src="../src/bin/arm64/Debug/net8.0/BoonOrg.Horn.Addin.pdb" target="lib\net8.0\BoonOrg.Horn.Addin.pdb" />
+    <file src="../src/bin/$platform$/$configuration$/net11.0/BoonOrg.Horn.Addin.dll" target="lib\net11.0\BoonOrg.Horn.Addin.dll" />
+    <file src="../src/bin/$platform$/$configuration$/net11.0/BoonOrg.Horn.Addin.pdb" target="lib\net11.0\BoonOrg.Horn.Addin.pdb" />
   </files>
 </package>

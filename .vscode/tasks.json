@@ -1,5 +1,14 @@
 {
   "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "platform",
+      "type": "pickString",
+      "description": "Choose platform type",
+      "options": ["x64", "arm64"],
+      "default": "arm64"
+    }
+  ],
   "tasks": [
     {
       "label": "build BoonOrg.Horn.Addin",
@@ -10,8 +19,8 @@
         "${workspaceFolder}/src/BoonOrg.Horn.Addin.csproj",
         "-c",
         "Debug",
-        "-p:Platform=arm64",
-        "-f:net8.0"
+        "-p:Platform=${input:platform}",
+        "-f:net11.0"
       ],
       "problemMatcher": "$msCompile",
       "dependsOn": [
@@ -23,7 +32,7 @@
       "command": "rm",
       "args": [
         "-f",
-        "${workspaceFolder}/../BoonOrg/LocalPackages/BoonOrg.Horn.1.1.0.nupkg"
+        "${workspaceFolder}/../BoonOrg/LocalPackages/BoonOrg.Horn.1.2.0.nupkg"
       ],
       "problemMatcher": []
     },
@@ -36,7 +45,7 @@
         "${workspaceFolder}/pack/BoonOrg.Horn.Pack.csproj",
         "-c",
         "Debug",
-        "-p:Platform=arm64",
+        "-p:Platform=${input:platform}",
         "-o",
         "${workspaceFolder}/../BoonOrg/LocalPackages"
       ],

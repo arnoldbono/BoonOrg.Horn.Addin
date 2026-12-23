@@ -1,11 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <NuspecFile>BoonOrg.Horn.nuspec</NuspecFile>
     <PackageId>BoonOrg.Horn</PackageId>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
+    <PackageVersion>1.2.0</PackageVersion>
     <Authors>Roland Boon</Authors>
     <Description>Packaging project for BoonOrg.Horn using a nuspec file.</Description>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <NuspecProperties>configuration=$(Configuration);platform=$(Platform);version=$(PackageVersion)</NuspecProperties>
   </PropertyGroup>
 </Project>
